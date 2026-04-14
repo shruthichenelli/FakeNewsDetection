@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Fake News Detection</title>
+<!-- Load CSS correctly -->
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header>
+    <h1>Fake News Detection System</h1>
+    <p>Using Machine Learning & Statistical Analysis</p>
+</header>
+<div class="container">
+    <h2>Check News Authenticity</h2>
+<form onsubmit="event.preventDefault(); checkNews();">
+    <textarea id="newsInput" placeholder="Paste your news article here..."></textarea>
+    <button type="submit">Analyze News</button>
+    <div id="result"></div>
+</form>
+</div>
+<footer>
+    <p>© 2026 Fake News Detection Project</p>
+</footer>
+<!-- Load JS correctly -->
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
