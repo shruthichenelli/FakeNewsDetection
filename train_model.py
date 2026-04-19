@@ -2,13 +2,13 @@ import pandas as pd
 import nltk
 import string
 import pickle
-from nltk.corpus import stopwords
+from nltk.corpus import stopwords 
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.model_selection import train_test_split
 from sklearn.linear_model import LogisticRegression
 from sklearn.naive_bayes import MultinomialNB
 from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score
-nltk.download('stopwords')
+nltk.download('stopwords') 
 stop_words = set(stopwords.words('english'))
 # Load dataset
 fake = pd.read_csv("Fake.csv")
@@ -46,7 +46,6 @@ def evaluate(model):
         "recall": recall_score(y_test, pred),
         "f1": f1_score(y_test, pred)
     }
-
 print("Logistic Regression:", evaluate(model_lr))
 print("Naive Bayes:", evaluate(model_nb))
 # Save models

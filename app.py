@@ -5,9 +5,7 @@ import string
 import numpy as np
 from nltk.corpus import stopwords
 from waitress import serve
-
 app = Flask(__name__)
-
 nltk.download('stopwords', quiet=True)
 stop_words = set(stopwords.words('english'))
 
@@ -22,11 +20,9 @@ def clean_text(text):
     words = text.split()
     words = [w for w in words if w not in stop_words]
     return " ".join(words)
-
 @app.route("/")
 def home():
     return render_template("index.html")
-
 @app.route("/predict", methods=["POST"])
 def predict():
     data = request.get_json(silent=True) or {}
@@ -35,7 +31,6 @@ def predict():
 
     if text.strip() == "":
         return jsonify({"error": "No text provided"}), 400
-
     try:
         text = clean_text(text)
         vector = vectorizer.transform([text])
@@ -45,10 +40,11 @@ def predict():
         prediction = model.predict(vector)[0]
 
         if hasattr(model, "predict_proba"):
-            prob = model.predict_proba(vector)[0]
-            confidence = float(np.max(prob)) * 100
+           prob = model.predict_proba(vector)[0]
+           confidence = float(np.max(prob)) * 100
         else:
-            confidence = 0
+           prediction = model.predict(vector)[0]
+           confidence = 100  # Default confidence for models without prob output
 
         result = "REAL NEWS" if prediction == 1 else "FAKE NEWS"
 
@@ -59,7 +55,8 @@ def predict():
 
     except Exception as e:
         return jsonify({"error": str(e)}), 500
-
 if __name__ == "__main__":
-    print("Server running at http://127.0.0.1:5000")
-    serve(app, host="0.0.0.0", port=5000)
+    app.run(host="0.0.0.0", port=10000)
+
+
+ 
